@@ -40,6 +40,8 @@ jobs:
 
       - name: Build
         run: pnpm run build
+        env:
+          SITE_UI_SYNC_TOOLS: "1"
 
       - name: Install browser
         run: pnpm exec playwright install --with-deps chromium

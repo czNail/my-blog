@@ -49,3 +49,12 @@
   .site-ui-footer nav { gap: 16px; }
   .site-ui-footer p { width: 100%; }
 }
+
+/* Shared header and footer are also used by independent static tools. */
+.site-ui-header { flex-shrink: 0; }
+.site-ui-footer { flex-shrink: 0; }
+.site-ui-header .site-ui-mark svg { display: block; width: 36px; height: 36px; }
+.site-ui-header .site-ui-nav .tools-popover a[aria-current] { color: var(--site-accent); background: var(--site-accent-soft); }
+.site-ui-header .tools-menu > summary::marker { content: ''; }
+@media (max-width: 700px) { .site-ui-header .site-ui-mark svg { width: 30px; height: 30px; } }
+@media (max-width: 360px) { .site-ui-header .site-ui-nav { gap: 5px; font-size: 11px; } .site-ui-header .tools-menu > summary { margin: 0 -4px; padding-inline: 4px; } }

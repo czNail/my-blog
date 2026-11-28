@@ -1,17 +1,19 @@
 {
   "repository": "czNail/cznail.github.io",
   "path": "packages/site-ui",
-  "revision": "eca705329bcff8a3db9ef020c45f36edc8f399fe",
-  "version": "1.2.2",
+  "revision": "b3e640d549bf5c497d1da189f2474ca47f717e81",
+  "version": "1.3.0",
   "files": {
-    "README.md": "e3b540d4e0399b8cef989aac3fbd1dd732eca00bd0eef46316955c3d4e314122",
+    "README.md": "e1156ff026f45a8195e0cbf5dec5c6937c7243a01ab9939609cec469213d5969",
+    "build.d.mts": "d19356307a449f1ce87e16b86c27fd77166dbd1b878578e8f3a0dc7f332674c7",
+    "build.mjs": "53968de492ba7819aa4ed2812f6987c306a417880cd023fde0297da52c19e735",
     "logo.mjs": "0f3ad451f5af8b8d5a1160024e1269ba03ed8c7c31bfd37458d5422583a77240",
     "logo.svg": "7c31b6623e90e2c8b19f5ebb86c959cee83c31bc43693e4b3aa2ee6585f131bb",
-    "package.json": "1e03625937990018ee1588928f998ab5b96434c1a2c2340db3bf75aa935b4557",
+    "package.json": "318cfd518cc93ba08bf59a757d2e49102ded5bec30b02eaa9f0a22f6a4831859",
     "runtime.js": "2f55db58d91674a06f5a9e250778d979b5ed7b49fc7c5776478b0b581db18984",
-    "shell.css": "987968b4ac2c0af86ecff90ab00984b4ee44780c42742a9b59e8ec4961a59e53",
-    "shell.d.mts": "b1689c2c7fc95949c95bfbd2ae1ff472277218438b6a4f8f3b8285ab9d9626e5",
-    "shell.mjs": "465bada215f76fa065e6168ec8c2c7c663e725a2c30abad503fca4c6a9330bc6",
+    "shell.css": "f2cf33c15fbe8fb05941a6b49bb131fd712faaa9e51317922efb05d18f4be0ac",
+    "shell.d.mts": "92b4596900dcd94bc96fed95e2750b051ac6f62005f5551a573a2fa536bebdff",
+    "shell.mjs": "d1540a7b2c864f385aa907f79e56772e0280044c295302b89832ce48a223dc79",
     "tokens.css": "8b1428a3e62634393a7cbcb92f160b63028f6433b3314c1600b9d3fb022ab636"
   }
 }

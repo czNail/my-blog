@@ -1,9 +1,9 @@
 ---
-import IconMoon from "@/assets/icons/IconMoon.svg";
-import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
 import { SITE } from "@/config";
 import { getBasePath } from "@/utils/getBasePath";
 import { ui } from "@/i18n";
+import { headerMarkup } from "../../vendor/site-ui/shell.mjs";
+import { buildTools } from "../../vendor/site-ui/build.mjs";
 
 const links = [
   { path: "posts/", label: ui.navPosts },
@@ -12,6 +12,7 @@ const links = [
   { path: "about/", label: ui.navAbout },
   { path: "search/", label: ui.navSearch },
 ];
+const tools = await buildTools();
 const isCurrent = (href: string) => Astro.url.pathname.startsWith(href);
 ---
 
@@ -23,9 +24,12 @@ const isCurrent = (href: string) => Astro.url.pathname.startsWith(href);
   跳到主要内容
 </a>
 
-<header class="app-layout">
+<Fragment set:html={headerMarkup({ active: "blog", tools, staticTools: true })} />
+<div class="blog-bar-wrap">
   <div class="blog-bar">
-    <a class="blog-title" href={getBasePath("/")}>{ui.siteTitle}</a>
+    <a class="blog-title" href={getBasePath("/")}>
+      <span class="blog-mark"></span> 技术博客
+    </a>
     <nav aria-label="博客导航">
       {
         links.map(({ path, label }) => {
@@ -38,82 +42,64 @@ const isCurrent = (href: string) => Astro.url.pathname.startsWith(href);
         })
       }
     </nav>
-    <button
-      class="theme-switch"
-      type="button"
-      data-site-theme
-      aria-label="切换到深色主题"
-      aria-pressed="false"
-    >
-      <IconMoon class="theme-moon" aria-hidden="true" />
-      <IconSunHigh class="theme-sun" aria-hidden="true" />
-    </button>
   </div>
-</header>
+</div>
 
 <style>
+  .blog-bar-wrap {
+    width: min(var(--site-content-width), calc(100% - 80px));
+    margin-inline: auto;
+    border-bottom: 1px solid var(--site-border);
+  }
   .blog-bar {
     display: flex;
     align-items: center;
-    gap: 0.5rem 1.25rem;
-    padding: 0.75rem 0;
-    border-bottom: 1px solid var(--border);
+    justify-content: space-between;
+    gap: 12px 24px;
+    min-height: 53px;
+    padding: 8px 0;
   }
   .blog-title {
-    font-size: 1rem;
-    font-weight: 650;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .blog-mark {
+    width: 20px;
+    height: 2px;
+    background: var(--site-accent);
   }
   nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 1rem;
-    margin-inline-start: auto;
+    gap: 6px;
     color: var(--site-muted);
-    font-size: 0.875rem;
+    font-size: 13px;
   }
   nav a {
-    padding-block: 0.45rem;
+    padding: 6px 11px;
+    border-radius: var(--site-radius-control);
+    white-space: nowrap;
   }
   nav a:hover,
   nav a[aria-current] {
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
+    background: var(--site-accent-soft);
+    color: var(--site-accent);
   }
-  .theme-switch {
-    display: grid;
-    width: 2.25rem;
-    height: 2.25rem;
-    flex-shrink: 0;
-    place-items: center;
-    border: 1px solid var(--border);
-    border-radius: var(--site-radius-control);
+  @media (max-width: 900px) {
+    .blog-bar-wrap { width: calc(100% - 56px); }
   }
-  .theme-switch:hover {
-    background: var(--muted);
+  @media (max-width: 700px) {
+    .blog-bar-wrap { width: calc(100% - 40px); }
+    .blog-bar { min-height: 0; gap: 5px 12px; flex-wrap: wrap; }
+    nav { gap: 2px; margin-inline-start: auto; }
+    nav a { padding: 5px 7px; font-size: 12px; }
   }
-  .theme-switch svg {
-    width: 1rem;
-    height: 1rem;
-  }
-  .theme-sun,
-  :global([data-theme="dark"]) .theme-moon {
-    display: none;
-  }
-  :global([data-theme="dark"]) .theme-sun {
-    display: block;
-  }
-  @media (max-width: 560px) {
-    .blog-bar {
-      flex-wrap: wrap;
-    }
-    .theme-switch {
-      margin-inline-start: auto;
-    }
-    nav {
-      order: 1;
-      width: 100%;
-      margin: 0;
-    }
+  @media (max-width: 400px) {
+    .blog-bar { flex-direction: column; align-items: flex-start; }
+    nav { margin: 0; width: 100%; justify-content: space-between; }
   }
 </style>
