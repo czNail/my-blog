@@ -4,7 +4,6 @@ const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<'
 // remains authoritative for its own menu.
 export const defaultTools = [
   { id: 'pg-playground', name: 'PostgreSQL 实验台', url: 'https://cznail.github.io/pg-playground/', description: '在线 SQL 与执行计划' },
-  { id: 'pg-internals-explorer', name: 'PostgreSQL 内核演示', url: 'https://cznail.github.io/pg-internals-explorer/', description: 'PostgreSQL 内核交互演示' },
   { id: 'totp', name: 'TOTP 验证器', url: 'https://cznail.github.io/totp/', description: '本地动态验证码' },
 ];
 const moon = '<path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>';

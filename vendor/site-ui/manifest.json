@@ -1,16 +1,16 @@
 {
-  "version": "1.3.0",
+  "version": "1.3.1",
   "files": {
-    "README.md": "e1156ff026f45a8195e0cbf5dec5c6937c7243a01ab9939609cec469213d5969",
+    "README.md": "c05cb69159291f8fb8553bbf8726094537eb344aae70a6754ebb466f2e1aca87",
     "build.d.mts": "d19356307a449f1ce87e16b86c27fd77166dbd1b878578e8f3a0dc7f332674c7",
     "build.mjs": "53968de492ba7819aa4ed2812f6987c306a417880cd023fde0297da52c19e735",
     "logo.mjs": "0f3ad451f5af8b8d5a1160024e1269ba03ed8c7c31bfd37458d5422583a77240",
     "logo.svg": "7c31b6623e90e2c8b19f5ebb86c959cee83c31bc43693e4b3aa2ee6585f131bb",
-    "package.json": "318cfd518cc93ba08bf59a757d2e49102ded5bec30b02eaa9f0a22f6a4831859",
+    "package.json": "1bddab73babcb32d496f6b92adb21dce7d2e63366f01fcc351c9d012f1b998b0",
     "runtime.js": "2f55db58d91674a06f5a9e250778d979b5ed7b49fc7c5776478b0b581db18984",
     "shell.css": "f2cf33c15fbe8fb05941a6b49bb131fd712faaa9e51317922efb05d18f4be0ac",
     "shell.d.mts": "92b4596900dcd94bc96fed95e2750b051ac6f62005f5551a573a2fa536bebdff",
-    "shell.mjs": "d1540a7b2c864f385aa907f79e56772e0280044c295302b89832ce48a223dc79",
+    "shell.mjs": "7b24de8cdda9b78dc47fb5f51d797b2142165b4d809f267a73a62917a9ea95c1",
     "tokens.css": "8b1428a3e62634393a7cbcb92f160b63028f6433b3314c1600b9d3fb022ab636"
   }
 }
